@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isla FX Academy — Master Forex Trading</title>
+<meta name="description" content="Join Isla FX Academy and master forex trading with real market strategies. Premium mentorship, live signals, and a world-class trading community.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8A6A2A;
+    --black: #080810;
+    --surface: #0D0D1A;
+    --surface2: #13132A;
+    --surface3: #1A1A35;
+    --blue-deep: #0B1A3B;
+    --blue-mid: #1A3266;
+    --text: #F0EDEA;
+    --text-muted: #9A96A8;
+    --text-dim: #5C5A70;
+    --border: rgba(201,168,76,0.15);
+    --border-bright: rgba(201,168,76,0.4);
+    --r: 6px;
+    --r-lg: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5vw;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--border);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .nav-logo .mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; color: var(--black);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.05em;
+    color: var(--text-muted); text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    padding: 10px 24px; border-radius: var(--r);
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--text); display: block; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 100px;
+    border: 0.5px solid var(--border-bright);
+    background: rgba(201,168,76,0.06);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  h1.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  h1.hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 17px; font-weight: 300; color: var(--text-muted);
+    max-width: 520px; line-height: 1.7; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn-primary {
+    padding: 14px 32px; border-radius: var(--r);
+    background: var(--gold);
+    border: none; color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
+    cursor: pointer; transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 14px 32px; border-radius: var(--r);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text); font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px; border-top: 0.5px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .hero-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── CANDLESTICK BG ── */
+  canvas#candles { position: absolute; inset: 0; opacity: 0.12; }
+  .hero-gradient {
+    position: absolute; right: -10%; top: 0; bottom: 0; width: 55%;
+    background: radial-gradient(ellipse at 70% 50%, rgba(26,50,102,0.6) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-lines {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 50%;
+    overflow: hidden; opacity: 0.06;
+    background: repeating-linear-gradient(
+      90deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px
+    );
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700; line-height: 1.1; letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--text-muted); line-height: 1.7;
+    max-width: 520px;
+  }
+  .divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0 40px;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--surface2);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    overflow: hidden; height: 44px;
+    display: flex; align-items: center;
+  }
+  .ticker-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0 32px; font-size: 12px;
+    border-right: 0.5px solid var(--border);
+  }
+  .ticker-pair { font-weight: 500; color: var(--text); }
+  .ticker-price { color: var(--text-muted); }
+  .tick-up { color: #4CAF8A; }
+  .tick-down { color: #E05C5C; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ── ABOUT / MENTOR ── */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-img-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--surface3);
+    border-radius: var(--r-lg);
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    position: relative; overflow: hidden;
+  }
+  .about-img-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .about-img-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700; color: var(--black);
+  }
+  .about-img-label { font-size: 13px; color: var(--text-muted); }
+  .badge-floating {
+    position: absolute; bottom: 32px; right: -20px;
+    background: var(--surface2);
+    border: 0.5px solid var(--border-bright);
+    border-radius: var(--r-lg); padding: 16px 20px;
+  }
+  .badge-floating .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700; color: var(--gold);
+  }
+  .badge-floating .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .trust-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .trust-pill {
+    padding: 8px 18px; border-radius: 100px;
+    border: 0.5px solid var(--border); background: rgba(255,255,255,0.02);
+    font-size: 12px; color: var(--text-muted);
+  }
+
+  /* ── COURSES ── */
+  #courses { background: var(--black); }
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 60px;
+  }
+  .course-card {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden; transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .course-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+  .course-thumb {
+    height: 180px; position: relative; overflow: hidden;
+    background: var(--surface3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .course-level-badge {
+    position: absolute; top: 16px; left: 16px;
+    padding: 4px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .level-beginner { background: rgba(76,175,138,0.15); color: #4CAF8A; border: 0.5px solid rgba(76,175,138,0.3); }
+  .level-intermediate { background: rgba(201,168,76,0.15); color: var(--gold); border: 0.5px solid var(--border-bright); }
+  .level-advanced { background: rgba(224,92,92,0.1); color: #E05C5C; border: 0.5px solid rgba(224,92,92,0.3); }
+  .lock-badge {
+    position: absolute; top: 16px; right: 16px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .course-thumb-icon { font-size: 48px; opacity: 0.15; }
+  .course-body { padding: 24px; }
+  .course-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+  .course-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+  .course-meta { display: flex; align-items: center; justify-content: space-between; }
+  .course-lessons { font-size: 12px; color: var(--text-dim); }
+  .course-price { font-size: 13px; font-weight: 500; color: var(--gold); }
+
+  /* ── MEMBERSHIP PLANS ── */
+  #membership { background: var(--surface); }
+  .plans-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px;
+  }
+  .plan-card {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); padding: 40px 32px;
+    position: relative; transition: all 0.3s;
+  }
+  .plan-card:hover { border-color: var(--border-bright); }
+  .plan-card.featured {
+    background: var(--blue-deep);
+    border-color: var(--gold-dim);
+    border-width: 1px;
+  }
+  .plan-featured-tag {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    padding: 5px 18px; border-radius: 100px;
+    background: var(--gold); color: var(--black);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-name { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .plan-price { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .plan-price sup { font-size: 24px; }
+  .plan-price span { font-size: 16px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+  .plan-desc { font-size: 14px; color: var(--text-muted); margin: 16px 0 28px; line-height: 1.5; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+  .plan-features li { font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .plan-features li::before { content: '✦'; color: var(--gold); font-size: 10px; flex-shrink: 0; }
+  .plan-features li.no { color: var(--text-dim); }
+  .plan-features li.no::before { color: var(--text-dim); }
+  .plan-btn {
+    width: 100%; padding: 14px; border-radius: var(--r);
+    border: 1px solid var(--border-bright);
+    background: transparent; color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.25s;
+  }
+  .plan-btn:hover, .plan-card.featured .plan-btn {
+    background: var(--gold); color: var(--black); border-color: var(--gold);
+  }
+  .plan-card.featured .plan-btn:hover { background: var(--gold-light); }
+
+  /* ── SIGNALS ── */
+  #signals { background: var(--black); }
+  .signals-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; margin-top: 60px; }
+  .signal-list { display: flex; flex-direction: column; gap: 12px; }
+  .signal-card {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); padding: 20px 24px;
+    display: flex; align-items: center; gap: 20px;
+    transition: border-color 0.2s;
+    cursor: default;
+  }
+  .signal-card:hover { border-color: var(--border-bright); }
+  .signal-dir {
+    width: 40px; height: 40px; border-radius: var(--r); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .sig-buy { background: rgba(76,175,138,0.12); color: #4CAF8A; }
+  .sig-sell { background: rgba(224,92,92,0.1); color: #E05C5C; }
+  .signal-pair { font-weight: 500; font-size: 15px; }
+  .signal-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .signal-right { margin-left: auto; text-align: right; }
+  .signal-pips { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; }
+  .pip-pos { color: #4CAF8A; }
+  .pip-neg { color: #E05C5C; }
+  .signal-time { font-size: 11px; color: var(--text-dim); }
+  .chart-panel {
+    background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--r-lg);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .chart-header { padding: 20px 24px; border-bottom: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .chart-title { font-weight: 500; font-size: 15px; }
+  .chart-body { flex: 1; padding: 16px; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--surface); overflow: hidden; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+  .testi-card {
+    background: var(--surface2); border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); padding: 32px;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--border-bright); }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; }
+  .testi-text { font-size: 15px; line-height: 1.7; color: var(--text-muted); font-style: italic; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 700; color: var(--black); flex-shrink: 0;
+  }
+  .testi-name { font-weight: 500; font-size: 14px; }
+  .testi-role { font-size: 12px; color: var(--text-dim); }
+  .testi-result { font-size: 12px; color: #4CAF8A; margin-top: 2px; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--black); }
+  .faq-wrap { max-width: 720px; margin: 60px auto 0; }
+  .faq-item {
+    border-bottom: 0.5px solid var(--border); overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; background: none; border: none;
+    color: var(--text); text-align: left;
+    padding: 24px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-icon { font-size: 20px; color: var(--gold); transition: transform 0.3s; flex-shrink: 0; }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    font-size: 14px; color: var(--text-muted); line-height: 1.7;
+    padding: 0 0 0;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 24px; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-method {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: var(--r); flex-shrink: 0;
+    border: 0.5px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 4px; }
+  .contact-val { font-size: 14px; font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 8px; }
+  .form-field label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+  .form-field input, .form-field textarea, .form-field select {
+    background: var(--surface3); border: 0.5px solid var(--border);
+    border-radius: var(--r); padding: 12px 16px;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    transition: border-color 0.2s; resize: none; outline: none;
+  }
+  .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--gold-dim); }
+  .form-field textarea { min-height: 120px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface2); border: 0.5px solid var(--border-bright);
+    border-radius: var(--r-lg); padding: 48px; max-width: 480px; width: 100%;
+    position: relative; animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.95)translateY(10px)} to{opacity:1;transform:none} }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 20px; cursor: pointer;
+  }
+  .modal-close:hover { color: var(--text); }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .modal-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+  .modal-form { display: flex; flex-direction: column; gap: 16px; }
+  .modal-form input {
+    background: var(--surface3); border: 0.5px solid var(--border);
+    border-radius: var(--r); padding: 14px 16px;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .modal-form input:focus { border-color: var(--gold-dim); }
+  .modal-tabs { display: flex; gap: 0; margin-bottom: 28px; border-bottom: 0.5px solid var(--border); }
+  .modal-tab {
+    flex: 1; padding: 12px; background: none; border: none;
+    color: var(--text-muted); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; cursor: pointer; border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px; transition: all 0.2s;
+  }
+  .modal-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .divider-or {
+    text-align: center; position: relative;
+    font-size: 12px; color: var(--text-dim); margin: 8px 0;
+  }
+  .divider-or::before, .divider-or::after {
+    content: ''; position: absolute; top: 50%; width: 40%;
+    height: 0.5px; background: var(--border);
+  }
+  .divider-or::before { left: 0; }
+  .divider-or::after { right: 0; }
+
+  /* ── DASHBOARD SECTION ── */
+  #dashboard { background: var(--black); }
+  .dash-preview {
+    background: var(--surface2); border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden; margin-top: 60px;
+  }
+  .dash-topbar {
+    background: var(--surface3); border-bottom: 0.5px solid var(--border);
+    padding: 16px 24px; display: flex; align-items: center; gap: 16px;
+  }
+  .dash-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dash-topbar span { font-size: 13px; color: var(--text-muted); flex: 1; text-align: center; }
+  .dash-inner { display: grid; grid-template-columns: 220px 1fr; min-height: 500px; }
+  .dash-sidebar {
+    background: var(--surface3); border-right: 0.5px solid var(--border);
+    padding: 24px 0;
+  }
+  .dash-nav-item {
+    padding: 12px 24px; font-size: 13px; display: flex; align-items: center; gap: 10px;
+    color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+  }
+  .dash-nav-item:hover, .dash-nav-item.active { color: var(--text); background: rgba(201,168,76,0.06); }
+  .dash-nav-item.active { border-left: 2px solid var(--gold); }
+  .dash-nav-item .icon { font-size: 16px; }
+  .dash-main { padding: 32px; }
+  .dash-welcome { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+  .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .dash-stat {
+    background: var(--surface3); border: 0.5px solid var(--border);
+    border-radius: var(--r); padding: 16px 20px;
+  }
+  .dash-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 8px; }
+  .dash-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--gold); }
+  .progress-item { margin-bottom: 16px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .progress-bar { height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface2); border-top: 0.5px solid var(--border);
+    padding: 80px 5vw 40px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-about { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 280px; margin-bottom: 24px; }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 40px; height: 40px; border-radius: var(--r);
+    border: 0.5px solid var(--border); background: var(--surface3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text-muted); transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul li a { font-size: 14px; color: var(--text-muted); transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    padding-top: 40px; border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 12px; color: var(--text-dim); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 12px; color: var(--text-dim); transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--text-muted); }
+  .trust-badges { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
+  .trust-badge {
+    padding: 8px 16px; border-radius: 100px;
+    border: 0.5px solid var(--border);
+    font-size: 11px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .trust-badge span { color: var(--gold); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .signals-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .dash-inner { grid-template-columns: 1fr; }
+    .dash-sidebar { display: none; }
+    .dash-stats { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .badge-floating { right: 0; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 64px 5vw; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="mark">IF</div>
+    <div>Isla <span>FX</span> Academy</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#signals">Signals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('join')">Get Started</button>
+  <div class="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:72px">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="candles"></canvas>
+  <div class="hero-gradient"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Now Enrolling — 2025 Cohort</div>
+    <h1 class="hero-title">Master Forex<br><em>Trading</em> With Real<br>Market Strategies</h1>
+    <p class="hero-sub">Join hundreds of profitable traders who've built financial freedom through Isla FX Academy's elite mentorship program and live market education.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openModal('join')">Join Mentorship →</button>
+      <button class="btn-secondary" onclick="scrollTo('#courses')">View Courses</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">870+</div>
+        <div class="hero-stat-label">Students Trained</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">7 Yrs</div>
+        <div class="hero-stat-label">Live Trading</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">78%</div>
+        <div class="hero-stat-label">Win Rate</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">$2.4M</div>
+        <div class="hero-stat-label">Student Profits</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap">
+      <div class="about-img-placeholder">
+        <div class="about-img-icon">IFX</div>
+        <div class="about-img-label">Mentor Profile Photo</div>
+      </div>
+      <div class="badge-floating">
+        <div class="num">7+</div>
+        <div class="lbl">Years Trading</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">About the Mentor</div>
+      <h2 class="section-title">Built From the<br>Trading Floor Up</h2>
+      <div class="divider"></div>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:20px">
+        I started trading forex in 2017 with nothing but a $200 account and a relentless desire to understand the markets. After years of losses, breakthroughs, and painful lessons — I cracked a system that consistently delivers.
+      </p>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:32px">
+        Today, Isla FX Academy is my mission to compress that decade of learning into a structured, honest, and results-driven mentorship. No gimmicks. No robots. Just real strategy, real discipline, and real results.
+      </p>
+      <div class="trust-pills">
+        <div class="trust-pill">✦ ICT Methodology</div>
+        <div class="trust-pill">✦ Smart Money Concepts</div>
+        <div class="trust-pill">✦ Order Flow Trading</div>
+        <div class="trust-pill">✦ Risk Management</div>
+        <div class="trust-pill">✦ Trading Psychology</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-label">Curriculum</div>
+  <h2 class="section-title">Structured Learning<br>At Every Level</h2>
+  <div class="divider"></div>
+  <p class="section-sub">From your first pip to advanced institutional strategies — every course is designed with a clear outcome in mind.</p>
+  <div class="courses-grid">
+    <!-- Beginner -->
+    <div class="course-card" onclick="openModal('join')">
+      <div class="course-thumb" style="background: linear-gradient(135deg,#0a1a0f,#0f2a1a)">
+        <span class="course-thumb-icon">📈</span>
+        <span class="course-level-badge level-beginner">Beginner</span>
+      </div>
+      <div class="course-body">
+        <div class="course-title">Forex Foundations</div>
+        <div class="course-desc">Learn how the forex market works, currency pairs, lot sizes, leverage, and your first trades in a risk-free environment.</div>
+        <div class="course-meta">
+          <span class="course-lessons">12 Lessons · 4 hrs</span>
+          <span class="course-price">Free</span>
+        </div>
+      </div>
+    </div>
+    <!-- Intermediate -->
+    <div class="course-card" onclick="openModal('join')">
+      <div class="course-thumb" style="background: linear-gradient(135deg,#1a1400,#2a2000)">
+        <span class="course-thumb-icon">📊</span>
+        <span class="course-level-badge level-intermediate">Intermediate</span>
+        <span class="lock-badge">🔒</span>
+      </div>
+      <div class="course-body">
+        <div class="course-title">Smart Money Concepts</div>
+        <div class="course-desc">Understand institutional order flow, liquidity grabs, market structure shifts, and premium/discount zones.</div>
+        <div class="course-meta">
+          <span class="course-lessons">22 Lessons · 9 hrs</span>
+          <span class="course-price">Premium</span>
+        </div>
+      </div>
+    </div>
+    <!-- Advanced -->
+    <div class="course-card" onclick="openModal('join')">
+      <div class="course-thumb" style="background: linear-gradient(135deg,#0d0a1f,#1a1540)">
+        <span class="course-thumb-icon">🏆</span>
+        <span class="course-level-badge level-advanced">Advanced</span>
+        <span class="lock-badge">🔒</span>
+      </div>
+      <div class="course-body">
+        <div class="course-title">ICT Power Trading</div>
+        <div class="course-desc">Advanced killzones, PD arrays, judas swings, and the complete Inner Circle Trader methodology with live trade reviews.</div>
+        <div class="course-meta">
+          <span class="course-lessons">36 Lessons · 18 hrs</span>
+          <span class="course-price">VIP Only</span>
+        </div>
+      </div>
+    </div>
+    <!-- PDF -->
+    <div class="course-card" onclick="openModal('join')">
+      <div class="course-thumb" style="background: linear-gradient(135deg,#1a0a08,#2a1510)">
+        <span class="course-thumb-icon">📋</span>
+        <span class="course-level-badge level-beginner">Guide</span>
+      </div>
+      <div class="course-body">
+        <div class="course-title">Risk Management Bible</div>
+        <div class="course-desc">Downloadable PDF workbook covering position sizing, drawdown rules, journal templates, and psychological checklists.</div>
+        <div class="course-meta">
+          <span class="course-lessons">PDF · 84 pages</span>
+          <span class="course-price">Free</span>
+        </div>
+      </div>
+    </div>
+    <!-- Live -->
+    <div class="course-card" onclick="openModal('join')">
+      <div class="course-thumb" style="background: linear-gradient(135deg,#001a18,#002e2a)">
+        <span class="course-thumb-icon">🎥</span>
+        <span class="course-level-badge level-intermediate">Live</span>
+        <span class="lock-badge">🔒</span>
+      </div>
+      <div class="course-body">
+        <div class="course-title">Weekly Live Sessions</div>
+        <div class="course-desc">Join live Monday market prep and Friday trade review sessions with the mentor. Recordings available for replay.</div>
+        <div class="course-meta">
+          <span class="course-lessons">Weekly · Live</span>
+          <span class="course-price">Premium</span>
+        </div>
+      </div>
+    </div>
+    <!-- Psychology -->
+    <div class="course-card" onclick="openModal('join')">
+      <div class="course-thumb" style="background: linear-gradient(135deg,#1a001a,#2a002a)">
+        <span class="course-thumb-icon">🧠</span>
+        <span class="course-level-badge level-advanced">Psychology</span>
+        <span class="lock-badge">🔒</span>
+      </div>
+      <div class="course-body">
+        <div class="course-title">Trader Psychology Mastery</div>
+        <div class="course-desc">Overcome FOMO, revenge trading, and overconfidence. Build the mental edge that separates consistently profitable traders.</div>
+        <div class="course-meta">
+          <span class="course-lessons">18 Lessons · 7 hrs</span>
+          <span class="course-price">VIP Only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div style="text-align:center">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Choose Your Path</h2>
+    <div class="divider" style="margin:20px auto 0"></div>
+    <p class="section-sub" style="margin:20px auto 0">No hidden fees. Cancel anytime. Start with our free plan and upgrade when you're ready.</p>
+  </div>
+  <div class="plans-grid">
+    <!-- Free -->
+    <div class="plan-card">
+      <div class="plan-name">Free Plan</div>
+      <div class="plan-price"><sup>$</sup>0<span>/mo</span></div>
+      <div class="plan-desc">Start your trading journey at zero cost. Access core foundation content immediately.</div>
+      <ul class="plan-features">
+        <li>Access to Forex Foundations course</li>
+        <li>Risk Management PDF download</li>
+        <li>Community forum access</li>
+        <li>Weekly market newsletter</li>
+        <li class="no">Live mentorship sessions</li>
+        <li class="no">Premium course library</li>
+        <li class="no">Trading signals</li>
+        <li class="no">1-on-1 coaching</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('join')">Start for Free</button>
+    </div>
+    <!-- Premium -->
+    <div class="plan-card featured">
+      <div class="plan-featured-tag">Most Popular</div>
+      <div class="plan-name">Monthly Premium</div>
+      <div class="plan-price"><sup>$</sup>79<span>/mo</span></div>
+      <div class="plan-desc">Full access to the premium library, live sessions, and signals. The complete trading education.</div>
+      <ul class="plan-features">
+        <li>Everything in Free</li>
+        <li>Full premium course library</li>
+        <li>Daily forex signals</li>
+        <li>Weekly live sessions & replays</li>
+        <li>Trading journal tools</li>
+        <li>Priority community access</li>
+        <li>Monthly Q&A call</li>
+        <li class="no">1-on-1 coaching</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('join')">Join Premium</button>
+    </div>
+    <!-- VIP -->
+    <div class="plan-card">
+      <div class="plan-name">VIP Mentorship</div>
+      <div class="plan-price"><sup>$</sup>249<span>/mo</span></div>
+      <div class="plan-desc">Direct access to the mentor. Personalised trade reviews, 1-on-1 coaching, and exclusive content.</div>
+      <ul class="plan-features">
+        <li>Everything in Premium</li>
+        <li>All advanced & ICT courses</li>
+        <li>Bi-weekly 1-on-1 coaching call</li>
+        <li>Personal trade review sessions</li>
+        <li>WhatsApp & Telegram direct access</li>
+        <li>Prop firm challenge guidance</li>
+        <li>Early access to new content</li>
+        <li>Lifetime community access on exit</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('join')">Apply for VIP</button>
+    </div>
+  </div>
+  <div class="trust-badges" style="justify-content:center;margin-top:48px">
+    <div class="trust-badge"><span>🔒</span> SSL Secured</div>
+    <div class="trust-badge"><span>💳</span> Stripe & PayPal</div>
+    <div class="trust-badge"><span>📱</span> M-Pesa Accepted</div>
+    <div class="trust-badge"><span>↩</span> 7-Day Refund</div>
+    <div class="trust-badge"><span>✓</span> Cancel Anytime</div>
+  </div>
+</section>
+
+<!-- SIGNALS & LIVE TRADING -->
+<section id="signals">
+  <div class="section-label">Live Trading</div>
+  <h2 class="section-title">Signals & Market<br>Analysis</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Real-time trade setups, market analysis, and economic events — curated daily by the mentor.</p>
+  <div class="signals-grid">
+    <div class="signal-list" id="signal-list"></div>
+    <div class="chart-panel">
+      <div class="chart-header">
+        <div class="chart-title">EUR/USD — H4 Chart</div>
+        <div style="font-size:12px;color:var(--gold)">● Live</div>
+      </div>
+      <div class="chart-body">
+        <canvas id="priceChart" height="280"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section id="dashboard">
+  <div class="section-label">Member Portal</div>
+  <h2 class="section-title">Your Personal<br>Trading Dashboard</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Track your progress, access lessons, review signals, and manage your trading journal — all in one place.</p>
+  <div class="dash-preview">
+    <div class="dash-topbar">
+      <div class="dash-dot" style="background:#E05C5C"></div>
+      <div class="dash-dot" style="background:#E0C25C"></div>
+      <div class="dash-dot" style="background:#4CAF8A"></div>
+      <span>islafxacademy.com/dashboard</span>
+    </div>
+    <div class="dash-inner">
+      <div class="dash-sidebar">
+        <div style="padding:16px 24px;margin-bottom:8px;border-bottom:0.5px solid var(--border)">
+          <div style="font-size:14px;font-weight:500">Amara Osei</div>
+          <div style="font-size:11px;color:var(--gold);margin-top:2px">● Premium Member</div>
+        </div>
+        <div class="dash-nav-item active"><span class="icon">🏠</span> Dashboard</div>
+        <div class="dash-nav-item"><span class="icon">📚</span> My Courses</div>
+        <div class="dash-nav-item"><span class="icon">📡</span> Signals</div>
+        <div class="dash-nav-item"><span class="icon">📓</span> Trade Journal</div>
+        <div class="dash-nav-item"><span class="icon">📅</span> Sessions</div>
+        <div class="dash-nav-item"><span class="icon">👥</span> Community</div>
+        <div class="dash-nav-item"><span class="icon">⚙️</span> Settings</div>
+      </div>
+      <div class="dash-main">
+        <div class="dash-welcome">Good morning, Amara ✦</div>
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <div class="dash-stat-label">Courses Done</div>
+            <div class="dash-stat-num">3/8</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Signals This Week</div>
+            <div class="dash-stat-num">12</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Win Rate</div>
+            <div class="dash-stat-num">71%</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Days Active</div>
+            <div class="dash-stat-num">47</div>
+          </div>
+        </div>
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:16px">Course Progress</div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Forex Foundations</span><span style="color:var(--gold)">100%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Smart Money Concepts</span><span style="color:var(--gold)">68%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Risk Management</span><span style="color:var(--gold)">40%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>ICT Power Trading</span><span style="color:var(--text-dim)">Locked</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--surface3)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="text-align:center">
+    <div class="section-label">Student Results</div>
+    <h2 class="section-title">Real Students.<br>Real Profits.</h2>
+    <div class="divider" style="margin:20px auto 0"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Before Isla FX, I was burning account after account. The SMC modules completely changed how I read the market. I went from losing trader to consistently profitable in 4 months."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">KM</div>
+        <div>
+          <div class="testi-name">Kevin Mwangi</div>
+          <div class="testi-role">Premium Member · Nairobi, Kenya</div>
+          <div class="testi-result">↑ +$3,200 profit in 60 days</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"The VIP mentorship is worth every cent. Having my trades reviewed personally and getting direct feedback accelerated my learning by years. I passed my FTMO challenge on the first attempt."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">TA</div>
+        <div>
+          <div class="testi-name">Tolu Adeyemi</div>
+          <div class="testi-role">VIP Member · Lagos, Nigeria</div>
+          <div class="testi-result">↑ FTMO $100k funded</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"The signals alone pay for the subscription. But what really changed my trading was the psychology module — I finally understood why I was self-sabotaging and how to stop it."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">AO</div>
+        <div>
+          <div class="testi-name">Amina Osman</div>
+          <div class="testi-role">Premium Member · Dubai, UAE</div>
+          <div class="testi-result">↑ +180% account growth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="text-align:center">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <div class="divider" style="margin:20px auto 0"></div>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do I need prior trading experience to join?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Not at all. The Free Plan starts from absolute zero — we explain what forex is, how currency pairs work, and how to open your first demo trade. Complete beginners are welcome and thrive here.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do the signals work?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Premium and VIP members receive daily trade setups via the dashboard, Telegram channel, and email. Each signal includes entry, stop loss, take profit levels, and the full reasoning behind the trade. This is education, not just alerts.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What payment methods are accepted?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We accept Visa/Mastercard (via Stripe), PayPal, and M-Pesa for East African students. All payments are processed securely with full invoice history available in your dashboard.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I cancel my subscription at any time?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes. You can cancel with one click from your account settings. No questions asked. Your access continues until the end of your paid period. We also offer a 7-day refund guarantee for new subscribers.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How much capital do I need to start trading?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We recommend starting on a demo account first — which costs nothing. When you're ready to go live, you can start with as little as $100. We teach you how to grow small accounts responsibly before scaling up.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is VIP mentorship available to international students?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Absolutely. Isla FX Academy is a fully remote, global program. We have students in Kenya, Nigeria, Ghana, South Africa, UK, UAE, and beyond. Sessions are conducted via Zoom and WhatsApp at flexible times.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Ready to Start<br>Your Journey?</h2>
+      <div class="divider"></div>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:40px">Whether you have a question about our courses, pricing, or want to explore the VIP mentorship — we're here. Expect a response within 24 hours.</p>
+      <div class="contact-method">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Mentorship</div>
+          <div class="contact-val">mentorship@islafxacademy.com</div>
+        </div>
+      </div>
+      <div class="contact-method">
+        <div class="contact-icon">🎧</div>
+        <div>
+          <div class="contact-label">Support</div>
+          <div class="contact-val">support@islafxacademy.com</div>
+        </div>
+      </div>
+      <div class="contact-method">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">+254 700 000 000</div>
+        </div>
+      </div>
+      <div class="contact-method">
+        <div class="contact-icon">✈️</div>
+        <div>
+          <div class="contact-label">Telegram Community</div>
+          <div class="contact-val">t.me/islafxacademy</div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleContact(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-field">
+        <label>Enquiry Type</label>
+        <select>
+          <option>General Question</option>
+          <option>VIP Mentorship Application</option>
+          <option>Payment & Billing</option>
+          <option>Technical Support</option>
+          <option>Partnership</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Tell us about yourself and your trading goals..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="mark">IF</div>
+        <div>Isla <span>FX</span> Academy</div>
+      </div>
+      <p class="footer-about">Elite forex education and mentorship for traders who are serious about building consistent, sustainable income from the markets.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="#" class="social-link" title="Telegram">✈️</a>
+        <a href="#" class="social-link" title="Twitter/X">✕</a>
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Academy</h4>
+      <ul>
+        <li><a href="#courses">All Courses</a></li>
+        <li><a href="#signals">Live Signals</a></li>
+        <li><a href="#membership">Pricing</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#">Results & Proof</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Risk Disclaimer</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Isla FX Academy. All rights reserved.</div>
+    <div class="footer-copy" style="max-width:500px;font-size:11px;line-height:1.5">
+      Risk Disclaimer: Trading forex involves significant risk of loss. Past performance is not indicative of future results. Only trade with capital you can afford to lose.
+    </div>
+    <div class="footer-legal">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-login">
+      <div class="modal-title">Welcome Back</div>
+      <div class="modal-sub">Sign in to your Isla FX Academy account</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchTab(this,'login')">Sign In</button>
+        <button class="modal-tab" onclick="switchTab(this,'register')">Create Account</button>
+      </div>
+      <div id="tab-login" class="modal-form">
+        <input type="email" placeholder="Email address">
+        <input type="password" placeholder="Password">
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="handleAuth()">Sign In →</button>
+        <div class="divider-or">or</div>
+        <a href="#" style="font-size:13px;color:var(--text-muted);text-align:center;display:block">Forgot password?</a>
+      </div>
+      <div id="tab-register" class="modal-form" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input type="text" placeholder="First name">
+          <input type="text" placeholder="Last name">
+        </div>
+        <input type="email" placeholder="Email address">
+        <input type="password" placeholder="Create password">
+        <select style="background:var(--surface3);border:0.5px solid var(--border);border-radius:var(--r);padding:14px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;width:100%">
+          <option>Start with Free Plan</option>
+          <option>Monthly Premium — $79/mo</option>
+          <option>VIP Mentorship — $249/mo</option>
+        </select>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="handleAuth()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div id="toast" style="
+  position:fixed;bottom:32px;right:32px;z-index:300;
+  background:var(--surface2);border:0.5px solid #4CAF8A;
+  border-radius:var(--r-lg);padding:16px 24px;
+  font-size:14px;color:#4CAF8A;
+  display:none;animation:toastIn 0.3s ease
+">✓ Message sent! We'll reply within 24 hours.</div>
+
+<script>
+// ── TICKER DATA ──
+const pairs = [
+  {p:'EUR/USD',v:'1.0842',c:'+0.12%',up:true},
+  {p:'GBP/USD',v:'1.2735',c:'-0.08%',up:false},
+  {p:'USD/JPY',v:'151.24',c:'+0.31%',up:true},
+  {p:'XAU/USD',v:'2,318.40',c:'+0.55%',up:true},
+  {p:'USD/CHF',v:'0.9048',c:'-0.14%',up:false},
+  {p:'AUD/USD',v:'0.6512',c:'+0.09%',up:true},
+  {p:'NZD/USD',v:'0.6002',c:'-0.22%',up:false},
+  {p:'USD/CAD',v:'1.3688',c:'+0.18%',up:true},
+  {p:'EUR/GBP',v:'0.8513',c:'+0.06%',up:true},
+  {p:'BTC/USD',v:'67,420',c:'+1.24%',up:true},
+];
+function buildTicker() {
+  const t = document.getElementById('ticker-track');
+  const all = [...pairs,...pairs];
+  t.innerHTML = all.map(p=>`
+    <div class="ticker-item">
+      <span class="ticker-pair">${p.p}</span>
+      <span class="ticker-price">${p.v}</span>
+      <span class="${p.up?'tick-up':'tick-down'}">${p.c}</span>
+    </div>
+  `).join('');
+}
+buildTicker();
+
+// ── SIGNALS ──
+const signals = [
+  {pair:'EUR/USD',dir:'BUY',entry:'1.0830',sl:'1.0800',tp:'1.0880',pips:'+48',time:'09:30 GMT',done:true},
+  {pair:'GBP/JPY',dir:'SELL',entry:'192.40',sl:'192.90',tp:'191.50',pips:'+87',time:'11:00 GMT',done:true},
+  {pair:'XAU/USD',dir:'BUY',entry:'2305',sl:'2295',tp:'2330',pips:'+243',time:'12:15 GMT',done:false},
+  {pair:'USD/CAD',dir:'SELL',entry:'1.3700',sl:'1.3730',tp:'1.3640',pips:'+58',time:'14:00 GMT',done:false},
+  {pair:'AUD/USD',dir:'BUY',entry:'0.6500',sl:'0.6470',tp:'0.6550',pips:'pending',time:'16:00 GMT',done:false},
+];
+const sl = document.getElementById('signal-list');
+sl.innerHTML = signals.map(s=>`
+  <div class="signal-card">
+    <div class="signal-dir ${s.dir==='BUY'?'sig-buy':'sig-sell'}">${s.dir==='BUY'?'↑':'↓'}</div>
+    <div>
+      <div class="signal-pair">${s.pair}</div>
+      <div class="signal-meta">Entry ${s.entry} · SL ${s.sl} · TP ${s.tp}</div>
+    </div>
+    <div class="signal-right">
+      <div class="signal-pips ${s.pips.startsWith('+')?'pip-pos':s.pips==='pending'?'':'pip-neg'}">${s.pips}</div>
+      <div class="signal-time">${s.time}</div>
+    </div>
+  </div>
+`).join('');
+
+// ── CANDLESTICK CANVAS BACKGROUND ──
+(function(){
+  const c = document.getElementById('candles');
+  const ctx = c.getContext('2d');
+  function resize(){ c.width=window.innerWidth; c.height=window.innerHeight; draw(); }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const w=c.width, h=c.height;
+    const cw=32, gap=10, n=Math.ceil(w/(cw+gap))+2;
+    let x=0;
+    for(let i=0;i<n;i++){
+      const open=0.2+Math.random()*0.6;
+      const close=0.2+Math.random()*0.6;
+      const high=Math.max(open,close)+Math.random()*0.15;
+      const low=Math.min(open,close)-Math.random()*0.15;
+      const up=close>open;
+      ctx.strokeStyle=up?'#4CAF8A':'#E05C5C';
+      ctx.fillStyle=up?'rgba(76,175,138,0.5)':'rgba(224,92,92,0.4)';
+      ctx.lineWidth=1;
+      const bh=Math.abs(close-open)*h;
+      const by=Math.min(open,close)*h;
+      ctx.fillRect(x,by,cw,bh||2);
+      ctx.strokeRect(x,by,cw,bh||2);
+      ctx.beginPath();
+      ctx.moveTo(x+cw/2,(1-high)*h);
+      ctx.lineTo(x+cw/2,(1-low)*h);
+      ctx.stroke();
+      x+=cw+gap;
+    }
+  }
+  window.addEventListener('resize',resize);
+  resize();
+})();
+
+// ── PRICE CHART ──
+(function(){
+  const canvas = document.getElementById('priceChart');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const parent = canvas.parentElement;
+  canvas.width = parent.clientWidth || 400;
+  canvas.height = 260;
+  const pts = [];
+  let v = 1.0830;
+  for(let i=0;i<60;i++){ v += (Math.random()-0.49)*0.0015; pts.push(v); }
+  const min=Math.min(...pts)-0.002, max=Math.max(...pts)+0.002, range=max-min;
+  const W=canvas.width, H=canvas.height;
+  const px=(i)=>i*(W/(pts.length-1));
+  const py=(v)=>H-(v-min)/range*H*0.85-H*0.075;
+  ctx.strokeStyle='rgba(201,168,76,0.15)';
+  ctx.lineWidth=0.5;
+  for(let g=0;g<=4;g++){
+    const y=H*0.075+g*(H*0.85/4);
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+  }
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'rgba(201,168,76,0.2)');
+  grad.addColorStop(1,'rgba(201,168,76,0)');
+  ctx.beginPath();
+  ctx.moveTo(px(0),py(pts[0]));
+  pts.forEach((p,i)=>{ if(i>0) ctx.lineTo(px(i),py(p)); });
+  ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(px(0),py(pts[0]));
+  pts.forEach((p,i)=>{ if(i>0) ctx.lineTo(px(i),py(p)); });
+  ctx.strokeStyle=var2('--gold'); ctx.lineWidth=2; ctx.stroke();
+  function var2(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#C9A84C'; }
+  ctx.fillStyle=var2('--gold');
+  ctx.beginPath();
+  ctx.arc(px(pts.length-1),py(pts[pts.length-1]),5,0,Math.PI*2);
+  ctx.fill();
+  ctx.font='11px DM Sans';
+  ctx.fillStyle='rgba(201,168,76,0.7)';
+  ctx.fillText('1.0842',W-52,py(pts[pts.length-1])-8);
+})();
+
+// ── FAQ ──
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+// ── MODAL ──
+function openModal(type) {
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e) {
+  if(e.target===document.getElementById('modal')) closeModal();
+}
+function switchTab(btn, tab) {
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-login').style.display = tab==='login'?'flex':'none';
+  document.getElementById('tab-register').style.display = tab==='register'?'flex':'none';
+}
+document.getElementById('tab-login').style.display='flex';
+document.getElementById('tab-register').style.display='none';
+
+function handleAuth() {
+  closeModal();
+  showToast('🎉 Welcome to Isla FX Academy!');
+}
+
+// ── CONTACT ──
+function handleContact(e) {
+  e.preventDefault();
+  showToast('✓ Message sent! We\'ll reply within 24 hours.');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(()=>{ t.style.display='none'; }, 4000);
+}
+document.getElementById('toast').style.setProperty('--t','3s');
+
+// ── SCROLL ──
+function scrollTo(hash) {
+  document.querySelector(hash)?.scrollIntoView({behavior:'smooth'});
+}
+
+// ── MOBILE NAV ──
+let mobileOpen = false;
+function toggleMobileMenu() {
+  mobileOpen = !mobileOpen;
+  const links = document.querySelector('.nav-links');
+  if(mobileOpen) {
+    links.style.cssText='display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:var(--surface2);padding:24px;border-bottom:0.5px solid var(--border);gap:20px;z-index:99;';
+  } else {
+    links.style.cssText='';
+  }
+}
+
+// ── NAV SCROLL STYLE ──
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  if(window.scrollY>50){ nav.style.background='rgba(8,8,16,0.98)'; }
+  else { nav.style.background='rgba(8,8,16,0.85)'; }
+});
+</script>
+</body>
+</html>
